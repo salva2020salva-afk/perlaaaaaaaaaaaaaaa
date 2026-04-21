@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portafolio - Cultura Digital 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lila-claro: #e8e0f7;
+      --lila-medio: #c9b8ef;
+      --lila-base: #a78bda;
+      --lila-fuerte: #7c4dbd;
+      --lila-oscuro: #5a2fa0;
+      --lila-texto: #4a2880;
+      --blanco: #ffffff;
+      --lila-sombra: rgba(124, 77, 189, 0.15);
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--lila-claro);
+      color: var(--lila-texto);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── PORTADA ── */
+    .portada {
+      background: linear-gradient(160deg, #d5c5f5 0%, #bda4ec 40%, #9b7ddf 70%, #7c4dbd 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .portada::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 320px; height: 320px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+
+    .portada::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; right: -60px;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+
+    .portada-contenido {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .etiqueta-portafolio {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.3rem 1.2rem;
+      border-radius: 999px;
+    }
+
+    .titulo-grande {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 8vw, 5.5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+      margin-top: 0.5rem;
+      text-shadow: 0 4px 24px rgba(90,47,160,0.3);
+    }
+
+    .titulo-grande span {
+      display: block;
+      color: #e8d8ff;
+      font-size: 0.55em;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+    }
+
+    .especialidad {
+      font-size: clamp(1rem, 3vw, 1.35rem);
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.45rem 1.8rem;
+      border-radius: 8px;
+      margin-top: 0.6rem;
+      letter-spacing: 0.06em;
+    }
+
+    .autor {
+      margin-top: 1.2rem;
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(255,255,255,0.78);
+      letter-spacing: 0.08em;
+    }
+
+    .autor strong {
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* redes sociales */
+    .redes {
+      margin-top: 2.2rem;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .red-social {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      border-radius: 12px;
+      padding: 0.55rem 1.4rem;
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .red-social:hover {
+      background: rgba(255,255,255,0.32);
+      transform: translateY(-2px);
+    }
+
+    .red-social svg {
+      width: 20px; height: 20px;
+      fill: #fff;
+      flex-shrink: 0;
+    }
+
+    /* ── SECCIÓN CARDS ── */
+    .cards-seccion {
+      background: var(--lila-fuerte);
+      padding: 3.5rem 2rem;
+      flex: 1;
+    }
+
+    .cards-titulo {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--lila-claro);
+      margin-bottom: 0.4rem;
+    }
+
+    .cards-subtitulo {
+      text-align: center;
+      font-size: 0.95rem;
+      color: rgba(232,224,247,0.7);
+      margin-bottom: 2.5rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.4rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--blanco);
+      border-radius: 16px;
+      padding: 1.6rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      box-shadow: 0 8px 28px rgba(90,47,160,0.18);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 36px rgba(90,47,160,0.28);
+    }
+
+    .card-numero {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--lila-base);
+      text-transform: uppercase;
+    }
+
+    .card-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--lila-texto);
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--lila-base);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-btn {
+      align-self: flex-start;
+      margin-top: 0.4rem;
+      background: transparent;
+      border: 1.5px solid var(--lila-fuerte);
+      color: var(--lila-fuerte);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.45rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .card-btn:hover {
+      background: var(--lila-fuerte);
+      color: var(--blanco);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--lila-oscuro);
+      color: rgba(232,224,247,0.85);
+      text-align: center;
+      padding: 1.6rem 2rem;
+      font-size: 0.9rem;
+      line-height: 2;
+    }
+
+    footer strong {
+      color: var(--lila-claro);
+      font-weight: 700;
+    }
+
+    footer .footer-fila {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    footer .dot {
+      width: 4px; height: 4px;
+      background: var(--lila-medio);
+      border-radius: 50%;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════ PORTADA ══════ -->
+  <section class="portada">
+    <div class="portada-contenido">
+
+      <span class="etiqueta-portafolio">Portafolio</span>
+
+      <h1 class="titulo-grande">
+        <span>Cultura Digital</span>
+        2
+      </h1>
+
+      <p class="especialidad">Inteligencia Artificial</p>
+
+      <p class="autor">by <strong>Perla Rocio</strong></p>
+
+      <!-- Redes sociales -->
+      <div class="redes">
+
+        <a target="_blank" href="https://www.facebook.com/perlarocio.dev" class="red-social" aria-label="Facebook">
+          <!-- ícono Facebook -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 12a10 10 0 1 0-11.563 9.875V14.89h-2.63V12h2.63v-2.076c0-2.597 1.547-4.031 3.913-4.031 1.134 0 2.32.203 2.32.203v2.55h-1.307c-1.286 0-1.688.798-1.688 1.617V12h2.875l-.46 2.89h-2.415v6.985A10.003 10.003 0 0 0 22 12z"/>
+          </svg>
+          Facebook
+        </a>
+
+        <a target="_blank" href="https://www.instagram.com/perla.rocio" class="red-social" aria-label="Instagram">
+          <!-- ícono Instagram -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.17.054 1.805.24 2.227.403a4.49 4.49 0 0 1 1.675 1.086 4.49 4.49 0 0 1 1.085 1.675c.163.422.35 1.057.403 2.227.058 1.265.07 1.645.07 4.849s-.012 3.584-.07 4.85c-.054 1.17-.24 1.805-.403 2.227a4.49 4.49 0 0 1-1.085 1.675 4.49 4.49 0 0 1-1.675 1.086c-.422.162-1.057.349-2.227.402-1.265.058-1.645.07-4.85.07s-3.584-.012-4.849-.07c-1.17-.053-1.805-.24-2.227-.402a4.49 4.49 0 0 1-1.675-1.086 4.49 4.49 0 0 1-1.086-1.675c-.162-.422-.349-1.057-.402-2.227C2.175 15.747 2.163 15.367 2.163 12s.012-3.584.07-4.849c.053-1.17.24-1.805.402-2.227A4.49 4.49 0 0 1 3.72 3.249a4.49 4.49 0 0 1 1.675-1.086c.422-.163 1.057-.35 2.227-.403C8.416 2.175 8.796 2.163 12 2.163zm0 1.802c-3.144 0-3.504.012-4.754.069-1.086.05-1.676.23-2.069.381a2.69 2.69 0 0 0-.997.648 2.69 2.69 0 0 0-.648.997c-.15.393-.33.983-.381 2.069C2.975 8.496 2.963 8.856 2.963 12s.012 3.504.069 4.754c.05 1.086.23 1.676.381 2.069.17.436.39.768.648.997.23.258.561.478.997.648.393.15.983.33 2.069.381 1.25.057 1.61.069 4.754.069s3.504-.012 4.754-.069c1.086-.05 1.676-.23 2.069-.381a2.69 2.69 0 0 0 .997-.648 2.69 2.69 0 0 0 .648-.997c.15-.393.33-.983.381-2.069.057-1.25.069-1.61.069-4.754s-.012-3.504-.069-4.754c-.05-1.086-.23-1.676-.381-2.069a2.69 2.69 0 0 0-.648-.997 2.69 2.69 0 0 0-.997-.648c-.393-.15-.983-.33-2.069-.381C15.504 3.977 15.144 3.965 12 3.965zm0 3.07a4.965 4.965 0 1 1 0 9.93 4.965 4.965 0 0 1 0-9.93zm0 1.802a3.163 3.163 0 1 0 0 6.326 3.163 3.163 0 0 0 0-6.326zm5.338-3.205a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
+          </svg>
+          Instagram
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════ SECCIÓN DE TAREAS ══════ -->
+  <section class="cards-seccion">
+    <h2 class="cards-titulo">Mis Tareas</h2>
+    <p class="cards-subtitulo">Cultura Digital 2 · Inteligencia Artificial</p>
+
+    <div class="cards-grid">
+
+      <article class="card">
+        <span class="card-numero">Tarea 01</span>
+        <h3 class="card-titulo">El padre del internet</h3>
+        <p class="card-desc">Tim Berners Lee es considerado el padre del internet, creador de la www.</p>
+        <a href="tarea01.html" class="card-btn">Ver tarea</a>
+      </article>
+
+      <article class="card">
+        <span class="card-numero">Tarea 02</span>
+        <h3 class="card-titulo">Lenguaje de diseño y programacion</h3>
+        <p class="card-desc">Existen diferentes lenguajes, cada uno con un enfoque especifico, existen lenguajes de diseño y programacion.</p>
+        <a href="tarea02.html" class="card-btn">Ver tarea</a>
+      </article>
+
+      <article class="card">
+        <span class="card-numero">Tarea 03</span>
+        <h3 class="card-titulo">Guia rapida de HTML5</h3>
+        <p class="card-desc">Referencia esencial de etiquetas, atributos y estructura base del lenguaje de marcada estandar de la wep.</p>
+        <a href="tarea03.html" class="card-btn">Ver tarea</a>
+      </article>
+
+      <article class="card">
+        <span class="card-numero">Tarea 04</span>
+        <h3 class="card-titulo">Guia rapida CSS</h3>
+        <p class="card-desc">Guía de propiedades, selectores, box model y layouts para dar estilo y vida visual a cualquier página web..</p>
+        <a href="tarea04.html" class="card-btn">Ver tarea</a>
+      </article>
+
+      <article class="card">
+        <span class="card-numero">Tarea 05</span>
+        <h3 class="card-titulo">Visión por Computadora</h3>
+        <p class="card-desc">Técnicas para que las máquinas interpreten imágenes y video.</p>
+        <a href="#" class="card-btn">Ver tarea</a>
+      </article>
+
+      <article class="card">
+        <span class="card-numero">Tarea 06</span>
+        <h3 class="card-titulo">Ética en la IA</h3>
+        <p class="card-desc">Reflexión sobre el impacto social y ético de la inteligencia artificial.</p>
+        <a href="#" class="card-btn">Ver tarea</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ══════ FOOTER ══════ -->
+  <footer>
+    <div class="footer-fila">
+      <span><strong>CBTis 144</strong></span>
+      <span class="dot"></span>
+      <span>Especialidad: <strong>Inteligencia Artificial</strong></span>
+      <span class="dot"></span>
+      <span>Creado por: <strong>Perla Rocio</strong></span>
+    </div>
+    <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.5;">Cultura Digital 2 · Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>

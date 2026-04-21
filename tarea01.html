@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tim Berners-Lee · Tarea 01</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@300;400;600;700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lila-claro:   #e8e0f7;
+      --lila-medio:   #c9b8ef;
+      --lila-base:    #a78bda;
+      --lila-fuerte:  #7c4dbd;
+      --lila-oscuro:  #5a2fa0;
+      --lila-texto:   #4a2880;
+      --blanco:       #ffffff;
+      --gris-suave:   #f4f1fb;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--gris-suave);
+      color: var(--lila-texto);
+      min-height: 100vh;
+    }
+
+    /* ── BOTÓN REGRESAR ── */
+    .btn-back {
+      position: fixed;
+      top: 1.2rem;
+      left: 1.2rem;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.85);
+      border: 1.5px solid var(--lila-medio);
+      color: var(--lila-fuerte);
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.45rem 1.1rem 0.45rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 2px 12px rgba(124,77,189,0.15);
+      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-back:hover {
+      background: var(--lila-fuerte);
+      color: var(--blanco);
+      border-color: var(--lila-fuerte);
+      transform: translateX(-2px);
+      box-shadow: 0 4px 18px rgba(124,77,189,0.3);
+    }
+    .btn-back svg {
+      width: 16px; height: 16px;
+      fill: currentColor;
+      transition: fill 0.2s;
+    }
+
+    /* ── HERO / PORTADA INTERNA ── */
+    .hero {
+      min-height: 72vh;
+      background: #1a0a33;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 3rem 2rem 3rem;
+      overflow: hidden;
+    }
+
+    /* patrón de red / telaraña — evoca la WWW */
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26,10,51,0.3) 0%,
+        rgba(26,10,51,0.6) 55%,
+        rgba(26,10,51,0.97) 100%
+      );
+    }
+
+    .hero-tag {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--lila-medio);
+      margin-bottom: 0.9rem;
+    }
+    .hero-tag::before {
+      content: '<';
+      opacity: 0.5;
+    }
+    .hero-tag::after {
+      content: '/>';
+      opacity: 0.5;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--lila-base);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 5rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-subtitulo {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2.5vw, 1.4rem);
+      color: var(--lila-medio);
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .hero-meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lila-base);
+    }
+    .hero-meta-valor {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.9);
+    }
+
+    /* ── CUERPO DEL ARTÍCULO ── */
+    .articulo {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .seccion {
+      margin-bottom: 2.8rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .seccion:nth-child(1) { animation-delay: 0.05s; }
+    .seccion:nth-child(2) { animation-delay: 0.12s; }
+    .seccion:nth-child(3) { animation-delay: 0.19s; }
+    .seccion:nth-child(4) { animation-delay: 0.26s; }
+    .seccion:nth-child(5) { animation-delay: 0.33s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .seccion-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--lila-fuerte);
+      margin-bottom: 0.9rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--lila-claro);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .seccion-titulo .ico {
+      font-size: 1.15rem;
+    }
+
+    .seccion p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #3d2070;
+      margin-bottom: 0.9rem;
+    }
+
+    /* línea de tiempo */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--lila-base), var(--lila-claro));
+      border-radius: 2px;
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 1.5rem 1.4rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.95rem;
+      top: 6px;
+      width: 12px; height: 12px;
+      background: var(--lila-fuerte);
+      border-radius: 50%;
+      border: 3px solid var(--gris-suave);
+      box-shadow: 0 0 0 2px var(--lila-base);
+    }
+    .timeline-anio {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--lila-base);
+      margin-bottom: 0.2rem;
+    }
+    .timeline-evento {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--lila-fuerte);
+      margin-bottom: 0.25rem;
+    }
+    .timeline-desc {
+      font-size: 0.9rem;
+      color: #6047a8;
+      line-height: 1.6;
+    }
+
+    /* cita destacada */
+    .cita {
+      background: var(--lila-fuerte);
+      border-radius: 16px;
+      padding: 1.8rem 2rem;
+      margin: 2rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cita::before {
+      content: '"';
+      position: absolute;
+      top: -0.8rem; left: 1rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      color: rgba(255,255,255,0.08);
+      line-height: 1;
+    }
+    .cita p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #fff !important;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+    .cita-autor {
+      margin-top: 0.8rem !important;
+      font-family: 'Nunito', sans-serif !important;
+      font-style: normal !important;
+      font-size: 0.82rem !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--lila-medio) !important;
+    }
+
+    /* tarjetas de datos */
+    .datos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+    .dato-card {
+      background: var(--blanco);
+      border: 1.5px solid var(--lila-claro);
+      border-radius: 14px;
+      padding: 1.1rem 1.2rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .dato-card:hover {
+      box-shadow: 0 6px 20px rgba(124,77,189,0.15);
+      transform: translateY(-2px);
+    }
+    .dato-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lila-base);
+      margin-bottom: 0.3rem;
+    }
+    .dato-valor {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--lila-fuerte);
+    }
+
+    /* contribuciones */
+    .contrib-lista {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .contrib-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      font-size: 0.97rem;
+      line-height: 1.6;
+      color: #3d2070;
+    }
+    .contrib-lista li::before {
+      content: '◆';
+      color: var(--lila-base);
+      font-size: 0.55rem;
+      margin-top: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    /* legado - badge */
+    .legado-badge {
+      display: inline-block;
+      background: var(--lila-claro);
+      color: var(--lila-fuerte);
+      border-radius: 999px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin: 0.3rem 0.2rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--lila-oscuro);
+      color: rgba(232,224,247,0.85);
+      text-align: center;
+      padding: 1.6rem 2rem;
+      font-size: 0.9rem;
+      line-height: 2;
+    }
+    footer strong { color: var(--lila-claro); font-weight: 700; }
+    .footer-fila {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 4px; height: 4px;
+      background: var(--lila-medio);
+      border-radius: 50%;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── BOTÓN REGRESAR ── -->
+  <a href="index.html" class="btn-back">
+    <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+    Regresar
+  </a>
+
+  <!-- ══════ HERO / PORTADA INTERNA ══════ -->
+  <header class="hero">
+    <canvas class="hero-canvas" id="webCanvas"></canvas>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Tarea 01 · Cultura Digital 2</p>
+      <div class="hero-tag">World Wide Web</div>
+      <h1 class="hero-titulo">Tim Berners-Lee</h1>
+      <p class="hero-subtitulo">El padre de la World Wide Web</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Nacimiento</span>
+          <span class="hero-meta-valor">8 Jun 1955, Londres</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Invención</span>
+          <span class="hero-meta-valor">WWW — 1989</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Especialidad</span>
+          <span class="hero-meta-valor">Inteligencia Artificial · Tecnología</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════ ARTÍCULO ══════ -->
+  <main class="articulo">
+
+    <!-- 1. ¿QUIÉN ES? -->
+    <section class="seccion">
+      <h2 class="seccion-titulo"><span class="ico">👤</span> ¿Quién es Tim Berners-Lee?</h2>
+      <p>
+        Sir Timothy John Berners-Lee es un físico e informático británico, nacido el 8 de junio de 1955 en Londres, Inglaterra. Es ampliamente reconocido como el inventor de la <strong>World Wide Web (WWW)</strong>, la plataforma que transformó para siempre la manera en que los seres humanos acceden, comparten y producen información.
+      </p>
+      <p>
+        Berners-Lee estudió física en el <em>Queen's College</em> de la Universidad de Oxford, donde se graduó con honores. Sin embargo, su pasión por la informática lo llevó a desarrollar proyectos de software desde muy temprana edad, construyendo incluso su propia computadora antes de terminar la universidad.
+      </p>
+    </section>
+
+    <!-- CITA -->
+    <div class="cita">
+      <p>"La Web es más una creación social que técnica. La diseñé para un efecto social: ayudar a las personas a trabajar juntas, y no como un juguete tecnológico."</p>
+      <p class="cita-autor">— Tim Berners-Lee</p>
+    </div>
+
+    <!-- 2. DATOS CLAVE -->
+    <section class="seccion">
+      <h2 class="seccion-titulo"><span class="ico">📋</span> Datos clave</h2>
+      <div class="datos-grid">
+        <div class="dato-card">
+          <p class="dato-label">Nombre completo</p>
+          <p class="dato-valor">Timothy John Berners-Lee</p>
+        </div>
+        <div class="dato-card">
+          <p class="dato-label">Nacimiento</p>
+          <p class="dato-valor">8 de junio de 1955</p>
+        </div>
+        <div class="dato-card">
+          <p class="dato-label">Nacionalidad</p>
+          <p class="dato-valor">Británica</p>
+        </div>
+        <div class="dato-card">
+          <p class="dato-label">Invención principal</p>
+          <p class="dato-valor">World Wide Web (1989)</p>
+        </div>
+        <div class="dato-card">
+          <p class="dato-label">Institución</p>
+          <p class="dato-valor">CERN, MIT, W3C</p>
+        </div>
+        <div class="dato-card">
+          <p class="dato-label">Premio Nobel</p>
+          <p class="dato-valor">No otorgado aún</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LÍNEA DE TIEMPO -->
+    <section class="seccion">
+      <h2 class="seccion-titulo"><span class="ico">🕓</span> Línea de tiempo</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <p class="timeline-anio">1955</p>
+          <p class="timeline-evento">Nacimiento</p>
+          <p class="timeline-desc">Nace en Londres, hijo de dos matemáticos que trabajaron en la primera computadora comercial de Gran Bretaña.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-anio">1976</p>
+          <p class="timeline-evento">Graduación en Oxford</p>
+          <p class="timeline-desc">Se gradúa con honores en Física por la Universidad de Oxford.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-anio">1980</p>
+          <p class="timeline-evento">Llega al CERN</p>
+          <p class="timeline-desc">Trabaja como consultor en el CERN (Suiza) y desarrolla <em>ENQUIRE</em>, un programa para gestionar información mediante hiperenlaces.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-anio">1989</p>
+          <p class="timeline-evento">Propuesta de la WWW</p>
+          <p class="timeline-desc">Entrega a sus superiores en el CERN la propuesta "Information Management: A Proposal", considerada el documento fundacional de la Web.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-anio">1990</p>
+          <p class="timeline-evento">Primer sitio web de la historia</p>
+          <p class="timeline-desc">Crea el primer servidor web, el primer navegador y el primer sitio web: info.cern.ch.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-anio">1991</p>
+          <p class="timeline-evento">La Web se abre al mundo</p>
+          <p class="timeline-desc">La WWW se pone a disposición del público en general de forma gratuita. Una decisión que cambió la historia.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-anio">1994</p>
+          <p class="timeline-evento">Fundación del W3C</p>
+          <p class="timeline-desc">Funda el Consorcio World Wide Web (W3C) en el MIT para supervisar y estandarizar el desarrollo de la Web.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-anio">2004</p>
+          <p class="timeline-evento">Caballero del Imperio Británico</p>
+          <p class="timeline-desc">La Reina Isabel II lo nombra Caballero Comendador de la Orden del Imperio Británico.</p>
+        </div>
+        <div class="timeline-item">
+          <p class="timeline-anio">2016</p>
+          <p class="timeline-evento">Premio Turing</p>
+          <p class="timeline-desc">Recibe el Premio Turing (el "Nobel de la Computación") por su invención de la World Wide Web.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CONTRIBUCIONES -->
+    <section class="seccion">
+      <h2 class="seccion-titulo"><span class="ico">💡</span> Contribuciones principales</h2>
+      <ul class="contrib-lista">
+        <li>Inventó el <strong>HTML</strong> (HyperText Markup Language), el lenguaje con el que se construyen todas las páginas web.</li>
+        <li>Creó el protocolo <strong>HTTP</strong> (HyperText Transfer Protocol), que permite la comunicación entre clientes y servidores en la red.</li>
+        <li>Diseñó el sistema de <strong>URLs</strong> (Uniform Resource Locators), las direcciones únicas que identifican cada recurso en la Web.</li>
+        <li>Construyó el primer <strong>servidor web</strong> del mundo usando una estación de trabajo NeXT en el CERN.</li>
+        <li>Tomó la decisión histórica de <strong>no patentar</strong> la WWW, permitiendo que cualquier persona del planeta pudiera usarla libremente.</li>
+        <li>Fundó el <strong>W3C</strong>, organismo que establece los estándares abiertos que garantizan que la Web funcione igual para todos.</li>
+        <li>Impulsa actualmente la <strong>Web Semántica</strong> y la iniciativa por una "Web para todos", defendiendo la neutralidad de la red y la privacidad de los usuarios.</li>
+      </ul>
+    </section>
+
+    <!-- 5. IMPACTO Y LEGADO -->
+    <section class="seccion">
+      <h2 class="seccion-titulo"><span class="ico">🌐</span> Impacto y legado</h2>
+      <p>
+        La invención de la World Wide Web es considerada una de las transformaciones más significativas en la historia de la humanidad. Gracias a ella, hoy existen más de <strong>2 mil millones de sitios web</strong>, y más de 5 mil millones de personas en el mundo tienen acceso a internet.
+      </p>
+      <p>
+        A diferencia de muchos inventores, Berners-Lee eligió no monetizar su creación directamente, donando la tecnología al dominio público. Esto permitió una expansión sin precedentes del conocimiento, el comercio, la cultura y la comunicación global.
+      </p>
+      <p>
+        En la actualidad, Berners-Lee continúa trabajando activamente en proyectos como <em>Solid</em>, una plataforma que busca devolver a los usuarios el control de sus datos personales en la Web.
+      </p>
+
+      <div style="margin-top: 1.2rem;">
+        <span class="legado-badge">HTML</span>
+        <span class="legado-badge">HTTP</span>
+        <span class="legado-badge">URL</span>
+        <span class="legado-badge">W3C</span>
+        <span class="legado-badge">Web Semántica</span>
+        <span class="legado-badge">Proyecto Solid</span>
+        <span class="legado-badge">Internet abierto</span>
+        <span class="legado-badge">Premio Turing 2016</span>
+      </div>
+    </section>
+
+    <!-- CITA FINAL -->
+    <div class="cita">
+      <p>"El poder de la Web está en su universalidad. El acceso de todos, independientemente de la discapacidad, es un aspecto esencial."</p>
+      <p class="cita-autor">— Tim Berners-Lee</p>
+    </div>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="footer-fila">
+      <span><strong>CBTis 144</strong></span>
+      <span class="dot"></span>
+      <span>Especialidad: <strong>Inteligencia Artificial</strong></span>
+      <span class="dot"></span>
+      <span>Creado por: <strong>Perla Rocio</strong></span>
+    </div>
+    <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.5;">Cultura Digital 2 · Tarea 01 · Tim Berners-Lee</p>
+  </footer>
+
+  <!-- ── CANVAS ANIMADO (red de nodos) ── -->
+  <script>
+    const canvas = document.getElementById('webCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width  = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    const NODES = 55;
+    const nodes = Array.from({ length: NODES }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      r: Math.random() * 2 + 1,
+    }));
+
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        n.x += n.vx; n.y += n.vy;
+        if (n.x < 0 || n.x > canvas.width)  n.vx *= -1;
+        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const m = nodes[j];
+          const dx = m.x - n.x, dy = m.y - n.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(n.x, n.y);
+            ctx.lineTo(m.x, m.y);
+            ctx.strokeStyle = `rgba(169,139,218,${0.18 * (1 - dist / 130)})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(201,184,239,0.5)';
+        ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  </script>
+
+</body>
+</html>

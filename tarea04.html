@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tarea 04 — Guía de CSS · Portafolio Perla Rocio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Nunito:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --lila-claro: #e8e0f7;
+      --lila-medio: #c9b8ef;
+      --lila-base: #a78bda;
+      --lila-fuerte: #7c4dbd;
+      --lila-oscuro: #5a2fa0;
+      --lila-texto: #4a2880;
+      --blanco: #ffffff;
+      --lila-sombra: rgba(124, 77, 189, 0.15);
+      --code-bg: #1e1033;
+      --code-text: #e8d8ff;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--lila-claro);
+      color: var(--lila-texto);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(160deg, #d5c5f5 0%, #bda4ec 40%, #9b7ddf 70%, #7c4dbd 100%);
+      padding: 3.5rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: -60px; left: -60px;
+      width: 260px; height: 260px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; bottom: -80px; right: -40px;
+      width: 340px; height: 340px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+    }
+    .hero-inner { position: relative; z-index: 1; }
+    .hero-back {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      text-decoration: none;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem; font-weight: 600;
+      letter-spacing: 0.05em;
+      border: 1px solid rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.12);
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      transition: background 0.2s;
+      margin-bottom: 1.5rem;
+    }
+    .hero-back:hover { background: rgba(255,255,255,0.22); }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.28rem 1rem; border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.1;
+      text-shadow: 0 4px 20px rgba(90,47,160,0.3);
+    }
+    .hero h1 span {
+      display: block;
+      color: #e0ccff;
+      font-size: 0.48em;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.3rem;
+    }
+    .hero-desc {
+      margin-top: 1rem;
+      font-size: 1rem; color: rgba(255,255,255,0.82);
+      max-width: 520px; margin-left: auto; margin-right: auto;
+      line-height: 1.7;
+    }
+    .hero-modulos {
+      margin-top: 2rem;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+    }
+    .mod-chip {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-size: 0.82rem; font-weight: 600;
+      padding: 0.35rem 1.1rem; border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      text-decoration: none;
+    }
+    .mod-chip:hover { background: rgba(255,255,255,0.3); transform: translateY(-1px); }
+
+    /* ── CONTENIDO PRINCIPAL ── */
+    .contenido {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* ── SECCIÓN ── */
+    .seccion {
+      margin-bottom: 4rem;
+      scroll-margin-top: 1rem;
+    }
+    .seccion-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--lila-medio);
+    }
+    .seccion-num {
+      flex-shrink: 0;
+      width: 42px; height: 42px;
+      background: var(--lila-fuerte);
+      color: #fff;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700;
+    }
+    .seccion-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem; font-weight: 700;
+      color: var(--lila-oscuro);
+    }
+    .seccion-header p {
+      font-size: 0.88rem; color: var(--lila-base);
+      margin-top: 0.15rem;
+    }
+
+    /* ── TEXTO ── */
+    .parrafo {
+      font-size: 0.97rem; line-height: 1.8;
+      color: var(--lila-texto);
+      margin-bottom: 1rem;
+    }
+
+    /* ── CARDS DE CONCEPTO ── */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+      margin: 1.4rem 0;
+    }
+    .concept-card {
+      background: var(--blanco);
+      border-radius: 14px;
+      padding: 1.3rem 1.2rem;
+      box-shadow: 0 4px 18px var(--lila-sombra);
+      border-left: 4px solid var(--lila-base);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .concept-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(90,47,160,0.2);
+    }
+    .concept-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700;
+      color: var(--lila-fuerte);
+      margin-bottom: 0.5rem;
+    }
+    .concept-card p {
+      font-size: 0.86rem; color: #666;
+      line-height: 1.6;
+    }
+
+    /* ── BLOQUE DE CÓDIGO ── */
+    .code-wrap {
+      background: var(--code-bg);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 1.4rem 0;
+      box-shadow: 0 8px 28px rgba(30,16,51,0.35);
+    }
+    .code-bar {
+      background: rgba(255,255,255,0.07);
+      padding: 0.55rem 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .code-bar-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .code-bar-dot.r { background: #ff5f56; }
+    .code-bar-dot.y { background: #ffbd2e; }
+    .code-bar-dot.g { background: #27c93f; }
+    .code-bar-label {
+      margin-left: auto;
+      font-size: 0.72rem; font-weight: 600;
+      color: rgba(232,216,255,0.4);
+      letter-spacing: 0.08em; text-transform: uppercase;
+      font-family: 'Fira Code', monospace;
+    }
+    .code-body {
+      padding: 1.4rem 1.6rem;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.84rem;
+      line-height: 1.9;
+      color: var(--code-text);
+      white-space: pre;
+      overflow-x: auto;
+    }
+    .ck  { color: #c792ea; } /* keyword / selector */
+    .cp  { color: #80cbc4; } /* property */
+    .cv  { color: #f78c6c; } /* value */
+    .cs  { color: #ffcb6b; } /* string */
+    .cm  { color: #546e7a; font-style: italic; } /* comment */
+    .cat { color: #89ddff; } /* at-rule */
+
+    /* ── TIP BOX ── */
+    .tip {
+      background: #f0ebff;
+      border-left: 4px solid var(--lila-fuerte);
+      border-radius: 0 12px 12px 0;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+      color: var(--lila-texto);
+      line-height: 1.7;
+      margin: 1.2rem 0;
+    }
+    .tip strong { color: var(--lila-fuerte); }
+
+    /* ── TABLA DE PROPIEDADES ── */
+    .prop-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0;
+      font-size: 0.88rem;
+    }
+    .prop-table th {
+      background: var(--lila-fuerte);
+      color: #fff;
+      padding: 0.65rem 1rem;
+      text-align: left;
+      font-weight: 700;
+    }
+    .prop-table th:first-child { border-radius: 10px 0 0 0; }
+    .prop-table th:last-child  { border-radius: 0 10px 0 0; }
+    .prop-table td {
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #ece6f8;
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    .prop-table tr:nth-child(even) td { background: #f8f4ff; }
+    .prop-table td:first-child {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.82rem;
+      color: var(--lila-fuerte);
+      white-space: nowrap;
+    }
+    .prop-table td:last-child { color: #666; }
+
+    /* ── DEMO VISUAL ── */
+    .demo {
+      background: var(--blanco);
+      border: 2px dashed var(--lila-medio);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .demo-label {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--lila-base);
+      margin-bottom: 1rem;
+    }
+
+    /* demos box model */
+    .bm-outer {
+      background: #c9b8ef44;
+      padding: 20px;
+      border-radius: 8px;
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 700;
+      color: var(--lila-oscuro);
+      position: relative;
+    }
+    .bm-border {
+      background: white;
+      border: 4px solid var(--lila-fuerte);
+      border-radius: 6px;
+      padding: 16px;
+    }
+    .bm-padding {
+      background: #e8e0f7;
+      border-radius: 3px;
+      padding: 12px;
+    }
+    .bm-content {
+      background: var(--lila-fuerte);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 4px;
+      font-size: 0.8rem; font-weight: 700;
+      text-align: center;
+    }
+    .bm-tags {
+      display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.8rem;
+    }
+    .bm-tag {
+      font-size: 0.78rem; font-weight: 600;
+      padding: 0.2rem 0.7rem; border-radius: 999px;
+    }
+    .bm-tag.m { background: #c9b8ef44; color: var(--lila-oscuro); }
+    .bm-tag.b { background: #7c4dbd22; color: var(--lila-fuerte); border: 2px solid var(--lila-fuerte); }
+    .bm-tag.p { background: #e8e0f7; color: var(--lila-oscuro); }
+    .bm-tag.c { background: var(--lila-fuerte); color: white; }
+
+    /* demo flex */
+    .flex-demo { display: flex; gap: 8px; flex-wrap: wrap; }
+    .flex-item {
+      flex: 1; min-width: 50px;
+      background: var(--lila-fuerte);
+      color: white; border-radius: 8px;
+      padding: 0.6rem; text-align: center;
+      font-size: 0.8rem; font-weight: 700;
+    }
+    .flex-item:nth-child(2) { background: var(--lila-base); }
+    .flex-item:nth-child(3) { background: var(--lila-oscuro); flex: 2; }
+
+    /* demo grid */
+    .grid-demo {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      grid-template-rows: auto auto;
+      gap: 8px;
+    }
+    .gi { background: var(--lila-fuerte); color: white; padding: 0.6rem; border-radius: 8px; text-align: center; font-size: 0.8rem; font-weight: 700; }
+    .gi.span2 { grid-column: 1 / 3; background: var(--lila-oscuro); }
+    .gi.b2 { background: var(--lila-base); }
+
+    /* ── CHECKLIST ── */
+    .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 0.8rem;
+      font-size: 0.93rem; color: var(--lila-texto); line-height: 1.5;
+    }
+    .ch-icon {
+      flex-shrink: 0; width: 22px; height: 22px;
+      background: var(--lila-fuerte); color: white;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; margin-top: 1px;
+    }
+
+    /* ── SELECTOR GRID ── */
+    .sel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.75rem; margin: 1.2rem 0;
+    }
+    .sel-item {
+      background: var(--blanco);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      box-shadow: 0 2px 10px var(--lila-sombra);
+    }
+    .sel-item .sel-name {
+      font-family: 'Fira Code', monospace;
+      font-size: 0.83rem; color: var(--lila-fuerte);
+      font-weight: 500; margin-bottom: 0.3rem;
+    }
+    .sel-item .sel-desc { font-size: 0.8rem; color: #777; line-height: 1.4; }
+
+    /* ── UNIDADES TABLE ── */
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.75rem; margin: 1.2rem 0;
+    }
+    .unit-card {
+      background: var(--blanco);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      border-top: 3px solid var(--lila-base);
+      box-shadow: 0 2px 10px var(--lila-sombra);
+    }
+    .unit-card .un { font-family: 'Fira Code', monospace; font-size: 1rem; color: var(--lila-fuerte); font-weight: 500; }
+    .unit-card .ud { font-size: 0.8rem; color: #777; margin-top: 0.3rem; line-height: 1.4; }
+
+    /* ── ANIMACIÓN ENTRY ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .seccion { animation: fadeUp 0.5s ease both; }
+    .seccion:nth-child(1) { animation-delay: 0.05s; }
+    .seccion:nth-child(2) { animation-delay: 0.12s; }
+    .seccion:nth-child(3) { animation-delay: 0.19s; }
+    .seccion:nth-child(4) { animation-delay: 0.26s; }
+    .seccion:nth-child(5) { animation-delay: 0.33s; }
+    .seccion:nth-child(6) { animation-delay: 0.40s; }
+    .seccion:nth-child(7) { animation-delay: 0.47s; }
+
+    /* ── PROGRESS NAV ── */
+    .progress-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(232,224,247,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--lila-medio);
+      padding: 0.7rem 1.5rem;
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }
+    .pn-label { font-size: 0.75rem; font-weight: 700; color: var(--lila-base); letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.4rem; }
+    .pn-btn {
+      font-size: 0.78rem; font-weight: 600;
+      color: var(--lila-texto);
+      text-decoration: none;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .pn-btn:hover { background: var(--lila-fuerte); color: white; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--lila-oscuro);
+      color: rgba(232,224,247,0.85);
+      text-align: center;
+      padding: 1.6rem 2rem;
+      font-size: 0.9rem; line-height: 2;
+    }
+    footer strong { color: var(--lila-claro); font-weight: 700; }
+    .footer-fila { display: flex; justify-content: center; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .dot { width: 4px; height: 4px; background: var(--lila-medio); border-radius: 50%; display: inline-block; }
+
+    @media (max-width: 600px) {
+      .code-body { font-size: 0.75rem; }
+      .progress-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <a href="index.html" class="hero-back">← Volver al portafolio</a>
+      <div class="hero-tag">Tarea 04</div>
+      <h1>
+        <span>Guía completa de</span>
+        CSS
+      </h1>
+      <p class="hero-desc">
+        Aprende CSS desde cero: desde la sintaxis básica hasta layouts modernos, animaciones y diseño responsive.
+      </p>
+      <div class="hero-modulos">
+        <a href="#s1" class="mod-chip">Fundamentos</a>
+        <a href="#s2" class="mod-chip">Selectores</a>
+        <a href="#s3" class="mod-chip">Box Model</a>
+        <a href="#s4" class="mod-chip">Tipografía</a>
+        <a href="#s5" class="mod-chip">Colores</a>
+        <a href="#s6" class="mod-chip">Layout</a>
+        <a href="#s7" class="mod-chip">Responsive</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAV STICKY -->
+  <nav class="progress-nav">
+    <span class="pn-label">Módulos</span>
+    <a href="#s1" class="pn-btn">1. Fundamentos</a>
+    <a href="#s2" class="pn-btn">2. Selectores</a>
+    <a href="#s3" class="pn-btn">3. Box Model</a>
+    <a href="#s4" class="pn-btn">4. Tipografía</a>
+    <a href="#s5" class="pn-btn">5. Colores</a>
+    <a href="#s6" class="pn-btn">6. Layout</a>
+    <a href="#s7" class="pn-btn">7. Responsive</a>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="contenido">
+
+    <!-- ══ 1. FUNDAMENTOS ══ -->
+    <section class="seccion" id="s1">
+      <div class="seccion-header">
+        <div class="seccion-num">1</div>
+        <div>
+          <h2>Fundamentos de CSS</h2>
+          <p>¿Qué es, cómo funciona y cómo se incluye?</p>
+        </div>
+      </div>
+
+      <p class="parrafo">
+        CSS (Cascading Style Sheets, u "Hojas de Estilo en Cascada") es el lenguaje que controla la presentación visual de las páginas web. Mientras HTML define la estructura y el contenido, CSS define <em>cómo se ve</em>: colores, tipografía, espaciado, posición y animaciones.
+      </p>
+
+      <div class="concept-grid">
+        <div class="concept-card">
+          <h4>HTML + CSS</h4>
+          <p>HTML es el esqueleto; CSS es la ropa y el maquillaje. Separar estructura de presentación hace el código más limpio y fácil de mantener.</p>
+        </div>
+        <div class="concept-card">
+          <h4>La Cascada</h4>
+          <p>Cuando dos reglas aplican al mismo elemento, gana la más específica. Si empatan en especificidad, gana la que aparece más abajo en el archivo.</p>
+        </div>
+        <div class="concept-card">
+          <h4>Herencia</h4>
+          <p>Algunas propiedades (como color y font-family) se heredan de padres a hijos. Otras (como border y padding) no se heredan.</p>
+        </div>
+      </div>
+
+      <p class="parrafo"><strong>Tres formas de incluir CSS:</strong></p>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">index.html</span>
+        </div>
+        <div class="code-body"><span class="cm">/* 1. EXTERNO — la práctica recomendada */</span>
+<span class="ck">&lt;link</span> rel=<span class="cs">"stylesheet"</span> href=<span class="cs">"estilos.css"</span><span class="ck">&gt;</span>
+
+<span class="cm">/* 2. INTERNO — dentro del &lt;head&gt; */</span>
+<span class="ck">&lt;style&gt;</span>
+  <span class="ck">p</span> { <span class="cp">color</span>: <span class="cv">purple</span>; }
+<span class="ck">&lt;/style&gt;</span>
+
+<span class="cm">/* 3. EN LÍNEA — solo para casos muy específicos */</span>
+<span class="ck">&lt;p</span> style=<span class="cs">"color: purple;"</span><span class="ck">&gt;</span>Texto<span class="ck">&lt;/p&gt;</span></div>
+      </div>
+
+      <p class="parrafo"><strong>Anatomía de una regla CSS:</strong></p>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">estilos.css</span>
+        </div>
+        <div class="code-body"><span class="cm">/*  selector  { propiedad: valor; }  */</span>
+
+<span class="ck">h1</span> {
+  <span class="cp">color</span>: <span class="cv">#7c4dbd</span>;       <span class="cm">/* propiedad: valor  */</span>
+  <span class="cp">font-size</span>: <span class="cv">2rem</span>;      <span class="cm">/* termina con ;    */</span>
+  <span class="cp">text-align</span>: <span class="cv">center</span>;
+}
+
+<span class="cm">/* Un comentario en CSS va entre /* y */ */</span></div>
+      </div>
+
+      <div class="tip">
+        <strong>Consejo pro:</strong> Empieza tu archivo CSS con el "reset" universal: <br>
+        <code style="font-family:'Fira Code',monospace; font-size:0.85em">*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }</code><br>
+        Esto elimina los estilos por defecto del navegador y te da un lienzo limpio.
+      </div>
+    </section>
+
+    <!-- ══ 2. SELECTORES ══ -->
+    <section class="seccion" id="s2">
+      <div class="seccion-header">
+        <div class="seccion-num">2</div>
+        <div>
+          <h2>Selectores</h2>
+          <p>¿A qué elementos aplican los estilos?</p>
+        </div>
+      </div>
+
+      <p class="parrafo">Los selectores son el mecanismo que CSS usa para apuntar a elementos específicos del HTML. Dominarlos es clave para escribir CSS eficiente.</p>
+
+      <div class="sel-grid">
+        <div class="sel-item"><div class="sel-name">p</div><div class="sel-desc">Por etiqueta HTML</div></div>
+        <div class="sel-item"><div class="sel-name">.clase</div><div class="sel-desc">Por atributo class (más usado)</div></div>
+        <div class="sel-item"><div class="sel-name">#id</div><div class="sel-desc">Por atributo id (único)</div></div>
+        <div class="sel-item"><div class="sel-name">*</div><div class="sel-desc">Universal: todos los elementos</div></div>
+        <div class="sel-item"><div class="sel-name">div p</div><div class="sel-desc">Descendiente (cualquier nivel)</div></div>
+        <div class="sel-item"><div class="sel-name">div > p</div><div class="sel-desc">Hijo directo solamente</div></div>
+        <div class="sel-item"><div class="sel-name">h1 + p</div><div class="sel-desc">Hermano adyacente</div></div>
+        <div class="sel-item"><div class="sel-name">h1 ~ p</div><div class="sel-desc">Todos los hermanos</div></div>
+        <div class="sel-item"><div class="sel-name">[type="text"]</div><div class="sel-desc">Por atributo HTML</div></div>
+        <div class="sel-item"><div class="sel-name">a:hover</div><div class="sel-desc">Pseudo-clase (estado)</div></div>
+        <div class="sel-item"><div class="sel-name">li:nth-child(2)</div><div class="sel-desc">Hijo en posición N</div></div>
+        <div class="sel-item"><div class="sel-name">p::first-line</div><div class="sel-desc">Pseudo-elemento</div></div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">selectores.css</span>
+        </div>
+        <div class="code-body"><span class="cm">/* Básicos */</span>
+<span class="ck">h1</span>          { <span class="cp">color</span>: <span class="cv">purple</span>; }
+<span class="ck">.tarjeta</span>    { <span class="cp">background</span>: <span class="cv">white</span>; }
+<span class="ck">#principal</span>  { <span class="cp">max-width</span>: <span class="cv">1100px</span>; }
+
+<span class="cm">/* Combinadores */</span>
+<span class="ck">nav a</span>        { <span class="cp">text-decoration</span>: <span class="cv">none</span>; }
+<span class="ck">ul > li</span>      { <span class="cp">list-style</span>: <span class="cv">square</span>; }
+
+<span class="cm">/* Pseudo-clases de estado */</span>
+<span class="ck">a:hover</span>      { <span class="cp">color</span>: <span class="cv">hotpink</span>; }
+<span class="ck">input:focus</span>  { <span class="cp">outline</span>: <span class="cv">2px solid purple</span>; }
+<span class="ck">button:active</span>{ <span class="cp">transform</span>: <span class="cv">scale(0.97)</span>; }
+<span class="ck">a:visited</span>    { <span class="cp">color</span>: <span class="cv">gray</span>; }
+
+<span class="cm">/* Pseudo-clases estructurales */</span>
+<span class="ck">li:first-child</span>   { <span class="cp">font-weight</span>: <span class="cv">bold</span>; }
+<span class="ck">li:last-child</span>    { <span class="cp">border-bottom</span>: <span class="cv">none</span>; }
+<span class="ck">li:nth-child(2n)</span> { <span class="cp">background</span>: <span class="cv">#f9f5ff</span>; }
+<span class="ck">:not(.activo)</span>    { <span class="cp">opacity</span>: <span class="cv">0.6</span>; }
+
+<span class="cm">/* Pseudo-elementos */</span>
+<span class="ck">h2::before</span>   { <span class="cp">content</span>: <span class="cs">"→ "</span>; <span class="cp">color</span>: <span class="cv">var(--lila-fuerte)</span>; }
+<span class="ck">p::first-line</span>{ <span class="cp">font-weight</span>: <span class="cv">bold</span>; }
+<span class="ck">::selection</span>  { <span class="cp">background</span>: <span class="cv">#c9b8ef</span>; }</div>
+      </div>
+
+      <div class="tip">
+        <strong>Especificidad:</strong> El navegador calcula un "puntaje" para cada selector.<br>
+        ID (100 pts) &gt; Clase / Pseudo-clase (10 pts) &gt; Etiqueta (1 pt)<br>
+        <code style="font-family:'Fira Code',monospace;font-size:0.83em">#id .clase p</code> vale 111 puntos y siempre gana sobre <code style="font-family:'Fira Code',monospace;font-size:0.83em">.clase p</code> (11 pts).
+      </div>
+    </section>
+
+    <!-- ══ 3. BOX MODEL ══ -->
+    <section class="seccion" id="s3">
+      <div class="seccion-header">
+        <div class="seccion-num">3</div>
+        <div>
+          <h2>Box Model</h2>
+          <p>Todo elemento HTML es una caja rectangular con cuatro capas.</p>
+        </div>
+      </div>
+
+      <p class="parrafo">El Box Model es uno de los conceptos más importantes en CSS. Cada elemento ocupa un espacio rectangular formado por cuatro áreas concéntricas.</p>
+
+      <div class="demo">
+        <div class="demo-label">Visualización del Box Model</div>
+        <div style="display:flex; align-items:center; gap:2rem; flex-wrap:wrap;">
+          <div class="bm-outer">
+            margin
+            <div class="bm-border">
+              border
+              <div class="bm-padding">
+                padding
+                <div class="bm-content">contenido</div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="bm-tags">
+              <span class="bm-tag m">margin — espacio externo</span>
+              <span class="bm-tag b">border — borde visible</span>
+              <span class="bm-tag p">padding — espacio interno</span>
+              <span class="bm-tag c">content — el contenido real</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">box-model.css</span>
+        </div>
+        <div class="code-body"><span class="ck">.caja</span> {
+  <span class="cm">/* Tamaño del contenido */</span>
+  <span class="cp">width</span>: <span class="cv">300px</span>;
+  <span class="cp">height</span>: <span class="cv">200px</span>;
+
+  <span class="cm">/* Padding — espacio INTERIOR entre contenido y borde */</span>
+  <span class="cp">padding</span>: <span class="cv">20px</span>;              <span class="cm">/* todos los lados iguales */</span>
+  <span class="cp">padding</span>: <span class="cv">10px 20px</span>;         <span class="cm">/* vertical | horizontal  */</span>
+  <span class="cp">padding</span>: <span class="cv">5px 10px 15px 20px</span>;<span class="cm">/* top right bottom left  */</span>
+  <span class="cp">padding-top</span>: <span class="cv">8px</span>;
+  <span class="cp">padding-inline</span>: <span class="cv">16px</span>;       <span class="cm">/* derecha e izquierda   */</span>
+
+  <span class="cm">/* Border */</span>
+  <span class="cp">border</span>: <span class="cv">2px solid #7c4dbd</span>;
+  <span class="cp">border-radius</span>: <span class="cv">12px</span>;          <span class="cm">/* esquinas redondeadas */</span>
+  <span class="cp">border-top</span>: <span class="cv">4px dashed pink</span>;  <span class="cm">/* solo un lado         */</span>
+
+  <span class="cm">/* Margin — espacio EXTERIOR entre el elemento y sus vecinos */</span>
+  <span class="cp">margin</span>: <span class="cv">24px</span>;
+  <span class="cp">margin</span>: <span class="cv">0 auto</span>;              <span class="cm">/* centrar horizontalmente */</span>
+
+  <span class="cm">/* ⚠️ MUY IMPORTANTE */</span>
+  <span class="cp">box-sizing</span>: <span class="cv">border-box</span>;      <span class="cm">/* padding y border no suman al width */</span>
+}</div>
+      </div>
+
+      <div class="tip">
+        <strong>box-sizing: border-box</strong> — Por defecto CSS usa <code style="font-family:'Fira Code',monospace;font-size:0.85em">content-box</code>, lo que significa que si una caja tiene <code style="font-family:'Fira Code',monospace;font-size:0.85em">width: 300px</code> y <code style="font-family:'Fira Code',monospace;font-size:0.85em">padding: 20px</code>, su tamaño real será 340px. Con <code style="font-family:'Fira Code',monospace;font-size:0.85em">border-box</code>, el width ya incluye el padding. Aplícalo globalmente con el selector <code style="font-family:'Fira Code',monospace;font-size:0.85em">*</code>.
+      </div>
+
+      <table class="prop-table">
+        <thead><tr><th>Propiedad</th><th>Descripción</th></tr></thead>
+        <tbody>
+          <tr><td>width / height</td><td>Tamaño del contenido (o de toda la caja con border-box)</td></tr>
+          <tr><td>min-width / max-width</td><td>Límites mínimos y máximos de ancho</td></tr>
+          <tr><td>padding</td><td>Espacio interior entre el contenido y el borde</td></tr>
+          <tr><td>border</td><td>Borde visible (grosor, estilo, color)</td></tr>
+          <tr><td>border-radius</td><td>Redondea las esquinas del borde</td></tr>
+          <tr><td>margin</td><td>Espacio exterior entre el elemento y sus vecinos</td></tr>
+          <tr><td>outline</td><td>Contorno que no afecta el layout (útil para focus)</td></tr>
+          <tr><td>box-shadow</td><td>Sombra del elemento: offset-x offset-y blur spread color</td></tr>
+          <tr><td>overflow</td><td>Qué hacer si el contenido desborda: hidden, auto, scroll</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ══ 4. TIPOGRAFÍA ══ -->
+    <section class="seccion" id="s4">
+      <div class="seccion-header">
+        <div class="seccion-num">4</div>
+        <div>
+          <h2>Tipografía y texto</h2>
+          <p>Fuentes, tamaños, alineación y unidades.</p>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">tipografia.css</span>
+        </div>
+        <div class="code-body"><span class="cm">/* Importar fuente de Google Fonts (en el &lt;head&gt; del HTML) */</span>
+<span class="cm">/* &lt;link href="https://fonts.googleapis.com/css2?family=Nunito" rel="stylesheet"&gt; */</span>
+
+<span class="ck">body</span> {
+  <span class="cp">font-family</span>: <span class="cv">'Nunito', sans-serif</span>;  <span class="cm">/* fuente, con respaldo */</span>
+  <span class="cp">font-size</span>: <span class="cv">16px</span>;                 <span class="cm">/* tamaño base         */</span>
+  <span class="cp">line-height</span>: <span class="cv">1.6</span>;                <span class="cm">/* interlineado        */</span>
+  <span class="cp">color</span>: <span class="cv">#4a2880</span>;
+}
+
+<span class="ck">h1</span> {
+  <span class="cp">font-family</span>: <span class="cv">'Playfair Display', serif</span>;
+  <span class="cp">font-size</span>: <span class="cv">clamp(2rem, 6vw, 4rem)</span>; <span class="cm">/* fluido entre mín y máx */</span>
+  <span class="cp">font-weight</span>: <span class="cv">700</span>;
+  <span class="cp">letter-spacing</span>: <span class="cv">-0.02em</span>;         <span class="cm">/* espacio entre letras  */</span>
+  <span class="cp">text-align</span>: <span class="cv">center</span>;
+  <span class="cp">text-transform</span>: <span class="cv">uppercase</span>;        <span class="cm">/* MAYÚSCULAS automáticas */</span>
+}
+
+<span class="ck">p</span> {
+  <span class="cp">font-size</span>: <span class="cv">1rem</span>;
+  <span class="cp">font-style</span>: <span class="cv">italic</span>;
+  <span class="cp">text-decoration</span>: <span class="cv">underline</span>;       <span class="cm">/* subrayado             */</span>
+  <span class="cp">text-indent</span>: <span class="cv">1.5em</span>;              <span class="cm">/* sangría primera línea */</span>
+  <span class="cp">word-spacing</span>: <span class="cv">2px</span>;
+}
+
+<span class="cm">/* Truncar texto con "..." */</span>
+<span class="ck">.una-linea</span> {
+  <span class="cp">white-space</span>: <span class="cv">nowrap</span>;
+  <span class="cp">overflow</span>: <span class="cv">hidden</span>;
+  <span class="cp">text-overflow</span>: <span class="cv">ellipsis</span>;
+}</div>
+      </div>
+
+      <p class="parrafo" style="margin-top:1.2rem"><strong>Unidades de medida en CSS:</strong></p>
+      <div class="units-grid">
+        <div class="unit-card"><div class="un">px</div><div class="ud">Píxeles fijos. Siempre el mismo tamaño.</div></div>
+        <div class="unit-card"><div class="un">em</div><div class="ud">Relativo al font-size del elemento padre.</div></div>
+        <div class="unit-card"><div class="un">rem</div><div class="ud">Relativo al font-size del elemento raíz (&lt;html&gt;). Más predecible.</div></div>
+        <div class="unit-card"><div class="un">%</div><div class="ud">Porcentaje del elemento contenedor.</div></div>
+        <div class="unit-card"><div class="un">vw</div><div class="ud">1% del ancho del viewport (pantalla).</div></div>
+        <div class="unit-card"><div class="un">vh</div><div class="ud">1% del alto del viewport.</div></div>
+        <div class="unit-card"><div class="un">clamp()</div><div class="ud">Valor fluido entre un mínimo y un máximo.</div></div>
+        <div class="unit-card"><div class="un">fr</div><div class="ud">Fracción del espacio disponible. Solo en Grid.</div></div>
+      </div>
+    </section>
+
+    <!-- ══ 5. COLORES Y FONDOS ══ -->
+    <section class="seccion" id="s5">
+      <div class="seccion-header">
+        <div class="seccion-num">5</div>
+        <div>
+          <h2>Colores, fondos y variables</h2>
+          <p>Todas las formas de definir y reutilizar colores.</p>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">colores.css</span>
+        </div>
+        <div class="code-body"><span class="cm">/* ── Variables CSS (Custom Properties) ── */</span>
+<span class="cat">:root</span> {
+  <span class="cp">--primario</span>: <span class="cv">#7c4dbd</span>;
+  <span class="cp">--secundario</span>: <span class="cv">#a78bda</span>;
+  <span class="cp">--fondo</span>: <span class="cv">#e8e0f7</span>;
+  <span class="cp">--texto</span>: <span class="cv">#4a2880</span>;
+}
+<span class="ck">.boton</span> { <span class="cp">background</span>: <span class="cv">var(--primario)</span>; }  <span class="cm">/* reutilizar */</span>
+
+<span class="cm">/* ── Formatos de color ── */</span>
+<span class="ck">.colores</span> {
+  <span class="cp">color</span>: <span class="cv">tomato</span>;                    <span class="cm">/* nombre (148 disponibles) */</span>
+  <span class="cp">color</span>: <span class="cv">#FF6347</span>;                   <span class="cm">/* hexadecimal             */</span>
+  <span class="cp">color</span>: <span class="cv">#F63</span>;                       <span class="cm">/* hex abreviado (= #FF6633)*/</span>
+  <span class="cp">color</span>: <span class="cv">rgb(255, 99, 71)</span>;           <span class="cm">/* RGB                     */</span>
+  <span class="cp">color</span>: <span class="cv">rgba(255, 99, 71, 0.5)</span>;    <span class="cm">/* con transparencia 0–1   */</span>
+  <span class="cp">color</span>: <span class="cv">hsl(9, 100%, 64%)</span>;         <span class="cm">/* tono saturación brillo  */</span>
+  <span class="cp">color</span>: <span class="cv">hsl(9 100% 64% / 50%)</span>;    <span class="cm">/* HSL con opacidad        */</span>
+}
+
+<span class="cm">/* ── Fondos ── */</span>
+<span class="ck">.fondo</span> {
+  <span class="cp">background-color</span>: <span class="cv">#f5f0ff</span>;
+  <span class="cp">background-image</span>: <span class="cv">url('imagen.jpg')</span>;
+  <span class="cp">background-size</span>: <span class="cv">cover</span>;            <span class="cm">/* cover | contain | 100% */</span>
+  <span class="cp">background-position</span>: <span class="cv">center</span>;
+  <span class="cp">background-repeat</span>: <span class="cv">no-repeat</span>;
+
+  <span class="cm">/* Degradados */</span>
+  <span class="cp">background</span>: <span class="cv">linear-gradient(135deg, #9b7ddf, #7c4dbd)</span>;
+  <span class="cp">background</span>: <span class="cv">radial-gradient(circle, #c9b8ef, #7c4dbd)</span>;
+  <span class="cp">background</span>: <span class="cv">linear-gradient(160deg, #d5c5f5 0%, #7c4dbd 100%)</span>;
+}
+
+<span class="cm">/* ── Efectos ── */</span>
+<span class="ck">.efecto</span> {
+  <span class="cp">opacity</span>: <span class="cv">0.85</span>;                    <span class="cm">/* transparencia del elemento */</span>
+  <span class="cp">box-shadow</span>: <span class="cv">0 8px 28px rgba(90,47,160,0.2)</span>;
+  <span class="cp">filter</span>: <span class="cv">blur(4px)</span>;               <span class="cm">/* o brightness, contrast... */</span>
+  <span class="cp">backdrop-filter</span>: <span class="cv">blur(8px)</span>;      <span class="cm">/* difumina lo que hay detrás */</span>
+}</div>
+      </div>
+
+      <div class="tip">
+        <strong>Usa variables CSS (:root)</strong> para todos tus colores principales. Así, si decides cambiar tu paleta, solo modificas un lugar y el cambio se propaga a todo el sitio. Es exactamente lo que hace este portafolio con <code style="font-family:'Fira Code',monospace;font-size:0.85em">--lila-fuerte</code>, <code style="font-family:'Fira Code',monospace;font-size:0.85em">--lila-claro</code>, etc.
+      </div>
+    </section>
+
+    <!-- ══ 6. LAYOUT ══ -->
+    <section class="seccion" id="s6">
+      <div class="seccion-header">
+        <div class="seccion-num">6</div>
+        <div>
+          <h2>Flexbox y CSS Grid</h2>
+          <p>Los dos sistemas modernos de layout.</p>
+        </div>
+      </div>
+
+      <p class="parrafo"><strong>Flexbox</strong> — perfecto para alinear elementos en una dimensión (fila o columna).</p>
+
+      <div class="demo">
+        <div class="demo-label">Demo Flexbox</div>
+        <div class="flex-demo">
+          <div class="flex-item">flex: 1</div>
+          <div class="flex-item">flex: 1</div>
+          <div class="flex-item">flex: 2</div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">flexbox.css</span>
+        </div>
+        <div class="code-body"><span class="ck">.contenedor</span> {
+  <span class="cp">display</span>: <span class="cv">flex</span>;
+  <span class="cp">flex-direction</span>: <span class="cv">row</span>;              <span class="cm">/* row (default) | column */</span>
+  <span class="cp">justify-content</span>: <span class="cv">space-between</span>;  <span class="cm">/* eje principal: start, center, end, space-around, space-evenly */</span>
+  <span class="cp">align-items</span>: <span class="cv">center</span>;             <span class="cm">/* eje secundario: start, center, end, stretch */</span>
+  <span class="cp">flex-wrap</span>: <span class="cv">wrap</span>;                <span class="cm">/* permitir salto de línea */</span>
+  <span class="cp">gap</span>: <span class="cv">16px</span>;                       <span class="cm">/* espacio entre hijos    */</span>
+}
+
+<span class="ck">.hijo</span> {
+  <span class="cp">flex</span>: <span class="cv">1</span>;                          <span class="cm">/* crecer proporcionalmente */</span>
+  <span class="cp">flex</span>: <span class="cv">0 0 200px</span>;                 <span class="cm">/* grow shrink basis        */</span>
+  <span class="cp">align-self</span>: <span class="cv">flex-start</span>;          <span class="cm">/* sobreescribir align-items */</span>
+  <span class="cp">order</span>: <span class="cv">2</span>;                         <span class="cm">/* reordenar visualmente    */</span>
+}</div>
+      </div>
+
+      <p class="parrafo" style="margin-top:1.5rem"><strong>CSS Grid</strong> — perfecto para layouts en dos dimensiones (filas Y columnas).</p>
+
+      <div class="demo">
+        <div class="demo-label">Demo CSS Grid (1fr 2fr, con elemento que abarca 2 columnas)</div>
+        <div class="grid-demo">
+          <div class="gi span2">header — grid-column: 1 / 3</div>
+          <div class="gi">sidebar<br>1fr</div>
+          <div class="gi b2">contenido principal<br>2fr</div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">grid.css</span>
+        </div>
+        <div class="code-body"><span class="ck">.grilla</span> {
+  <span class="cp">display</span>: <span class="cv">grid</span>;
+  <span class="cp">grid-template-columns</span>: <span class="cv">1fr 2fr</span>;           <span class="cm">/* 2 columnas               */</span>
+  <span class="cp">grid-template-columns</span>: <span class="cv">repeat(3, 1fr)</span>;    <span class="cm">/* 3 columnas iguales        */</span>
+  <span class="cp">grid-template-columns</span>: <span class="cv">repeat(auto-fill, minmax(240px, 1fr))</span>; <span class="cm">/* responsive */</span>
+  <span class="cp">grid-template-rows</span>: <span class="cv">auto 1fr auto</span>;
+  <span class="cp">gap</span>: <span class="cv">24px</span>;
+  <span class="cp">grid-template-areas</span>:
+    <span class="cs">"header header"
+    "sidebar main"
+    "footer footer"</span>;
+}
+
+<span class="cm">/* Asignar áreas */</span>
+<span class="ck">.header</span>  { <span class="cp">grid-area</span>: <span class="cv">header</span>; }
+<span class="ck">.sidebar</span> { <span class="cp">grid-area</span>: <span class="cv">sidebar</span>; }
+<span class="ck">.main</span>    { <span class="cp">grid-area</span>: <span class="cv">main</span>; }
+
+<span class="cm">/* Posicionar manualmente */</span>
+<span class="ck">.banner</span> {
+  <span class="cp">grid-column</span>: <span class="cv">1 / 3</span>;   <span class="cm">/* de columna 1 a columna 3 */</span>
+  <span class="cp">grid-row</span>: <span class="cv">1</span>;
+}</div>
+      </div>
+
+      <div class="tip">
+        <strong>¿Flexbox o Grid?</strong> Si organizas elementos en una sola dirección (navbar, lista de botones, tarjetas en fila) → <strong>Flexbox</strong>. Si necesitas control en filas Y columnas al mismo tiempo (layout general de página, galería) → <strong>Grid</strong>. Puedes combinarlos: Grid para la página completa, Flexbox dentro de cada tarjeta.
+      </div>
+
+      <p class="parrafo" style="margin-top:1.5rem"><strong>Display y posicionamiento adicional:</strong></p>
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">display-position.css</span>
+        </div>
+        <div class="code-body"><span class="cm">/* display */</span>
+<span class="ck">.bloque</span>        { <span class="cp">display</span>: <span class="cv">block</span>; }         <span class="cm">/* ocupa todo el ancho     */</span>
+<span class="ck">.lineal</span>        { <span class="cp">display</span>: <span class="cv">inline</span>; }        <span class="cm">/* fluye como texto         */</span>
+<span class="ck">.lineal-bloque</span> { <span class="cp">display</span>: <span class="cv">inline-block</span>; } <span class="cm">/* inline + acepta width    */</span>
+<span class="ck">.oculto</span>        { <span class="cp">display</span>: <span class="cv">none</span>; }          <span class="cm">/* desaparece del layout    */</span>
+<span class="ck">.invisible</span>     { <span class="cp">visibility</span>: <span class="cv">hidden</span>; }    <span class="cm">/* invisible pero sí ocupa espacio */</span>
+
+<span class="cm">/* position */</span>
+<span class="ck">.relativo</span>  { <span class="cp">position</span>: <span class="cv">relative</span>; <span class="cp">top</span>: <span class="cv">10px</span>; }    <span class="cm">/* se mueve desde su lugar */</span>
+<span class="ck">.absoluto</span>  { <span class="cp">position</span>: <span class="cv">absolute</span>; <span class="cp">top</span>: <span class="cv">0</span>; <span class="cp">right</span>: <span class="cv">0</span>; } <span class="cm">/* relativo al padre "relative" */</span>
+<span class="ck">.fijo</span>      { <span class="cp">position</span>: <span class="cv">fixed</span>; <span class="cp">bottom</span>: <span class="cv">20px</span>; }  <span class="cm">/* fijo en el viewport     */</span>
+<span class="ck">.pegajoso</span>  { <span class="cp">position</span>: <span class="cv">sticky</span>; <span class="cp">top</span>: <span class="cv">0</span>; }        <span class="cm">/* se pega al hacer scroll */</span>
+<span class="ck">.encima</span>    { <span class="cp">z-index</span>: <span class="cv">100</span>; }                   <span class="cm">/* capas: mayor = encima   */</span></div>
+      </div>
+    </section>
+
+    <!-- ══ 7. RESPONSIVE + ANIMACIONES ══ -->
+    <section class="seccion" id="s7">
+      <div class="seccion-header">
+        <div class="seccion-num">7</div>
+        <div>
+          <h2>Responsive Design, transiciones y animaciones</h2>
+          <p>Adaptarse a cualquier pantalla y cobrar vida.</p>
+        </div>
+      </div>
+
+      <p class="parrafo">El diseño responsive hace que tu sitio se vea bien en teléfonos, tablets y computadoras. Se logra principalmente con Media Queries.</p>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">responsive.css</span>
+        </div>
+        <div class="code-body"><span class="cm">/* Siempre incluir en el HTML: */</span>
+<span class="cm">/* &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt; */</span>
+
+<span class="cm">/* ── Media Queries — mobile-first ── */</span>
+<span class="cm">/* Escribe primero para móvil, luego añade breakpoints para pantallas más grandes */</span>
+
+<span class="cm">/* móvil (default, sin @media) */</span>
+<span class="ck">.cards-grid</span> {
+  <span class="cp">display</span>: <span class="cv">grid</span>;
+  <span class="cp">grid-template-columns</span>: <span class="cv">1fr</span>;   <span class="cm">/* 1 columna en móvil */</span>
+}
+
+<span class="cm">/* tablet → 600px o más */</span>
+<span class="cat">@media</span> (min-width: <span class="cv">600px</span>) {
+  <span class="ck">.cards-grid</span> { <span class="cp">grid-template-columns</span>: <span class="cv">repeat(2, 1fr)</span>; }
+}
+
+<span class="cm">/* laptop → 1024px o más */</span>
+<span class="cat">@media</span> (min-width: <span class="cv">1024px</span>) {
+  <span class="ck">.cards-grid</span> { <span class="cp">grid-template-columns</span>: <span class="cv">repeat(3, 1fr)</span>; }
+  <span class="ck">h1</span> { <span class="cp">font-size</span>: <span class="cv">4rem</span>; }
+}
+
+<span class="cm">/* Otros operadores */</span>
+<span class="cat">@media</span> (max-width: <span class="cv">768px</span>) { ... }                  <span class="cm">/* máximo */</span>
+<span class="cat">@media</span> (prefers-color-scheme: <span class="cv">dark</span>) { ... }         <span class="cm">/* modo oscuro */</span>
+<span class="cat">@media</span> (orientation: <span class="cv">landscape</span>) { ... }             <span class="cm">/* horizontal */</span></div>
+      </div>
+
+      <p class="parrafo" style="margin-top:1.5rem"><strong>Transiciones y Animaciones:</strong></p>
+
+      <div class="code-wrap">
+        <div class="code-bar">
+          <div class="code-bar-dot r"></div><div class="code-bar-dot y"></div><div class="code-bar-dot g"></div>
+          <span class="code-bar-label">animaciones.css</span>
+        </div>
+        <div class="code-body"><span class="cm">/* ── Transiciones (cambios suaves en hover/focus) ── */</span>
+<span class="ck">.card</span> {
+  <span class="cp">transition</span>: <span class="cv">transform 0.2s ease, box-shadow 0.2s ease</span>;
+  <span class="cm">/*           propiedad duración función-de-tiempo      */</span>
+  <span class="cp">transition</span>: <span class="cv">all 0.3s ease</span>;     <span class="cm">/* todas las propiedades   */</span>
+}
+<span class="ck">.card:hover</span> {
+  <span class="cp">transform</span>: <span class="cv">translateY(-4px)</span>;
+  <span class="cp">box-shadow</span>: <span class="cv">0 14px 36px rgba(90,47,160,0.28)</span>;
+}
+
+<span class="cm">/* transform: funciones de transformación */</span>
+<span class="ck">.elemento</span> {
+  <span class="cp">transform</span>: <span class="cv">translateX(20px)</span>;     <span class="cm">/* mover en X              */</span>
+  <span class="cp">transform</span>: <span class="cv">translateY(-4px)</span>;     <span class="cm">/* mover en Y              */</span>
+  <span class="cp">transform</span>: <span class="cv">scale(1.05)</span>;          <span class="cm">/* escalar                 */</span>
+  <span class="cp">transform</span>: <span class="cv">rotate(45deg)</span>;        <span class="cm">/* rotar                   */</span>
+  <span class="cp">transform</span>: <span class="cv">scale(1.1) rotate(5deg)</span>; <span class="cm">/* combinar                */</span>
+}
+
+<span class="cm">/* ── Animaciones con @keyframes ── */</span>
+<span class="cat">@keyframes</span> aparecer {
+  from { <span class="cp">opacity</span>: <span class="cv">0</span>; <span class="cp">transform</span>: <span class="cv">translateY(20px)</span>; }
+  to   { <span class="cp">opacity</span>: <span class="cv">1</span>; <span class="cp">transform</span>: <span class="cv">translateY(0)</span>; }
+}
+
+<span class="cat">@keyframes</span> pulsar {
+  0%, 100% { <span class="cp">transform</span>: <span class="cv">scale(1)</span>; }
+  50%       { <span class="cp">transform</span>: <span class="cv">scale(1.08)</span>; }
+}
+
+<span class="ck">.aparecer</span> {
+  <span class="cp">animation</span>: <span class="cv">aparecer 0.5s ease forwards</span>;
+  <span class="cm">/*          nombre   duración timing modo     */</span>
+}
+<span class="ck">.pulsar</span> {
+  <span class="cp">animation</span>: <span class="cv">pulsar 1.5s ease infinite</span>;
+  <span class="cp">animation-delay</span>: <span class="cv">0.3s</span>;  <span class="cm">/* retraso al inicio */</span>
+}</div>
+      </div>
+
+      <p class="parrafo" style="margin-top:1.5rem"><strong>Resumen: buenas prácticas para cerrar:</strong></p>
+      <ul class="checklist">
+        <li><div class="ch-icon">1</div>Usa siempre <code style="font-family:'Fira Code',monospace;font-size:0.85em">box-sizing: border-box</code> de forma global.</li>
+        <li><div class="ch-icon">2</div>Define tus colores y tamaños de fuente base en variables <code style="font-family:'Fira Code',monospace;font-size:0.85em">:root</code>.</li>
+        <li><div class="ch-icon">3</div>Trabaja mobile-first: escribe los estilos para móvil primero y usa <code style="font-family:'Fira Code',monospace;font-size:0.85em">min-width</code> en tus media queries.</li>
+        <li><div class="ch-icon">4</div>Prefiere clases sobre IDs para los estilos. Los IDs son mejor para JS o anclas de navegación.</li>
+        <li><div class="ch-icon">5</div>Usa <code style="font-family:'Fira Code',monospace;font-size:0.85em">rem</code> para tipografía y espaciados generales; <code style="font-family:'Fira Code',monospace;font-size:0.85em">px</code> para bordes y detalles pequeños.</li>
+        <li><div class="ch-icon">6</div>Agrupa tus reglas por componente, no por propiedad. Facilita el mantenimiento.</li>
+        <li><div class="ch-icon">7</div>Practica recreando sitios reales. La práctica constante es insustituible.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-fila">
+      <span><strong>CBTis 144</strong></span>
+      <span class="dot"></span>
+      <span>Especialidad: <strong>Inteligencia Artificial</strong></span>
+      <span class="dot"></span>
+      <span>Tarea 04: <strong>Guía de CSS</strong></span>
+      <span class="dot"></span>
+      <span>Creado por: <strong>Perla Rocio</strong></span>
+    </div>
+    <p style="margin-top:0.5rem; font-size:0.8rem; opacity:0.5;">Cultura Digital 2 · Todos los derechos reservados</p>
+  </footer>
+
+</body>
+</html>
